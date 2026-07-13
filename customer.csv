@@ -1,0 +1,6 @@
+Customer,Plan,Renewal,CRM_Status,Support_Ticket,Email,Slack,Usage
+ABC Pvt Ltd,Premium,15-Aug,Active,Payment issue (Open),Needs custom invoice,Interested in +25 seats,-35%
+XYZ Tech,Business,02-Sep,Active,Resolved,Training request,Happy with onboarding,+12%
+Nova Labs,Starter,28-Jul,At Risk,Login issue (Open),Pricing query,Considering upgrade,-20%
+Prime Foods,Premium,11-Aug,Active,Resolved,Feature demo requested,Expansion planned,+18%
+Orbit HR,Business,30-Aug,Renewal Soon,None,Renewal discussion,Follow-up pending,-10%
