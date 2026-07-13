@@ -6,8 +6,13 @@ st.set_page_config(page_title="AI Customer Intelligence Assistant", layout="wide
 st.title("🤖 AI Customer Intelligence Assistant")
 st.caption("AI-powered Customer Intelligence Assistant that combines CRM, Support, Email, Slack and Product Usage into one actionable Customer 360 view for Sales and Customer Success teams.")
 
-# Load data
-df = pd.read_csv("customer.csv")
+# Load data safely
+try:
+    df = pd.read_csv("customer.csv")
+    df.columns = df.columns.str.strip()
+except Exception as e:
+    st.error(f"Error loading customer.csv: {e}")
+    st.stop()
 
 customer = st.selectbox("Select Customer", df["Customer"])
 
@@ -58,7 +63,6 @@ if st.button("🤖 Generate Customer Intelligence"):
     opportunities = []
     actions = []
 
-    # Risk Analysis
     if "Open" in str(row["Support_Ticket"]):
         risks.append("Open support issue affecting customer experience")
         actions.append("Resolve the support ticket immediately")
@@ -67,11 +71,11 @@ if st.button("🤖 Generate Customer Intelligence"):
         risks.append("Product usage is declining")
         actions.append("Schedule a customer success call")
 
-    if "Renewal" in str(row["CRM_Status"]) or row["Renewal"]:
+    # Fixed renewal check
+    if pd.notna(row["Renewal"]):
         risks.append("Renewal is approaching")
         actions.append("Arrange renewal discussion")
 
-    # Opportunity Analysis
     if "25" in str(row["Slack"]) or "upgrade" in str(row["Slack"]).lower():
         opportunities.append("Customer has shown expansion interest")
         actions.append("Discuss upsell / additional licenses")
@@ -97,7 +101,7 @@ The customer currently has **{row['Support_Ticket']}**, product usage trend of *
 
     st.subheader("⚠ Risks")
 
-    if len(risks)==0:
+    if len(risks) == 0:
         st.success("No major risks detected.")
     else:
         for r in risks:
@@ -107,7 +111,7 @@ The customer currently has **{row['Support_Ticket']}**, product usage trend of *
 
     st.subheader("🚀 Opportunities")
 
-    if len(opportunities)==0:
+    if len(opportunities) == 0:
         st.info("No immediate opportunities detected.")
     else:
         for o in opportunities:
@@ -122,7 +126,8 @@ The customer currently has **{row['Support_Ticket']}**, product usage trend of *
         if a not in shown:
             st.write("•", a)
             shown.append(a)
-            st.markdown("---")
+
+st.markdown("---")
 st.caption(
     "Prototype built for the Volopay AI Tool-Building Challenge. This tool combines customer information from multiple business systems into a single Customer 360 dashboard with AI-generated insights."
 )
